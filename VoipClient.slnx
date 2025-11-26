@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="VoipClient/VoipClient.vcxproj" Id="bba0700c-f4ce-452f-a4b3-886b63c31ead" />
+</Solution>

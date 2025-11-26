@@ -93,21 +93,28 @@ bool VoipClient::init(bool autoAnswer)
     return true;
 }
 
-//  LOCAL Account (Peer-to-Peer Mode)
+//  Local account
 bool VoipClient::createLocalAccount() {
     pjsua_acc_config acc_cfg;
     pjsua_acc_config_default(&acc_cfg);
 
-    // Replace with your devices IPv4 address (use ipconfig)
-    acc_cfg.id = pj_str((char*)"sip:client@10.0.0.140");
-    acc_cfg.reg_uri = pj_str((char*)"");
+    // Replace account details with your own here!
+    acc_cfg.id = pj_str((char*)"sip:1003@16.52.137.53");
+    acc_cfg.reg_uri = pj_str((char*)"sip:16.52.137.53:5060");
+    acc_cfg.cred_count = 1;
+    acc_cfg.cred_info[0].realm = pj_str((char*)"*");
+    acc_cfg.cred_info[0].scheme = pj_str((char*)"digest");
+    acc_cfg.cred_info[0].username = pj_str((char*)"1003");
+    acc_cfg.cred_info[0].data_type = PJSIP_CRED_DATA_PLAIN_PASSWD;
+    acc_cfg.cred_info[0].data = pj_str((char*)"8ebad480a11d4daacb82e3f037a7fd37");
 
     pj_status_t status = pjsua_acc_add(&acc_cfg, PJ_TRUE, &acc_id);
     return status == PJ_SUCCESS;
 }
 
 
-//  Make Call (Peer-to-Peer SIP for now)
+
+//  Make Call 
 bool VoipClient::makeCall(const std::string& target) {
     pj_str_t uri = pj_str(const_cast<char*>(target.c_str()));
     pj_status_t status = pjsua_call_make_call(acc_id, &uri, 0, nullptr, nullptr, nullptr);

@@ -54,8 +54,7 @@ int main(int argc, char* argv[])
 
         // Allow dialing "2002" instead of full SIP URI
         if (target.find("sip:") == std::string::npos) {
-            // Replace this constant with the FreePBX server IP
-            const char* SERVER = "192.168.1.50";
+            const char* SERVER = "16.52.137.53";
             target = "sip:" + target + "@" + SERVER;
         }
 
